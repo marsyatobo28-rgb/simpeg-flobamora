@@ -28,7 +28,27 @@ export default function GajiSaya() {
       <JudulHalaman judul="Slip Gaji" sub="Riwayat gaji bulanan Anda" />
       <Kartu>
         {!data ? <Memuat /> : data.length === 0 ? <Kosong teks="Belum ada data gaji." /> : (
-          <Tabel>
+          <>
+          {/* HP: satu kartu per bulan */}
+          <ul className="divide-y divide-line sm:hidden">
+            {data.map((g) => (
+              <li key={g.id} className="p-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="font-display text-base font-bold text-ink">{NAMA_BULAN[g.bulan - 1]} {g.tahun}</p>
+                  <p className="font-display text-lg font-bold tabular-nums text-ink">{rupiah(g.total_gaji)}</p>
+                </div>
+                <dl className="mt-2 space-y-1 text-sm tabular-nums">
+                  <div className="flex justify-between"><dt className="text-ink-3">Gaji pokok</dt><dd className="text-ink-2">{rupiah(g.gaji_pokok)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-ink-3">Tunjangan</dt><dd className="text-ink-2">{rupiah(g.tunjangan)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-ink-3">Potongan</dt><dd className="text-bad">{+g.potongan ? '−' + rupiah(g.potongan) : '-'}</dd></div>
+                </dl>
+                <Link href={`/slip/${g.id}`} className="mt-3 flex h-11 items-center justify-center gap-1.5 rounded-full bg-brand-soft text-sm font-bold text-brand">
+                  <FileText className="h-4 w-4" aria-hidden /> Lihat slip gaji
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Tabel className="hidden sm:block">
             <thead>
               <tr>
                 <th className={th}>Periode</th><th className={th + ' text-right'}>Gaji Pokok</th><th className={th + ' text-right'}>Tunjangan</th>
@@ -48,6 +68,7 @@ export default function GajiSaya() {
               ))}
             </tbody>
           </Tabel>
+          </>
         )}
       </Kartu>
     </>

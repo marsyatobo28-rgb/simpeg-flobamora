@@ -73,7 +73,7 @@ export default function QRAbsensi() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div ref={kotak} className="flex flex-col items-center justify-center rounded-md bg-surface p-8 shadow-kartu lg:col-span-3 [&:fullscreen]:bg-surface">
           <p className="text-sm font-semibold uppercase tracking-widest text-brand">{PERUSAHAAN.nama}</p>
           <h2 className="mt-1 font-display text-2xl font-bold text-ink">Scan untuk Absen Masuk / Pulang</h2>

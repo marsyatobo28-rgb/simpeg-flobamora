@@ -34,10 +34,10 @@ const MENU = {
 
 export function Logo({ terang }) {
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex min-w-0 items-center gap-2.5">
       <div className={cx('flex h-10 w-10 shrink-0 items-center justify-center rounded-md font-display text-base font-extrabold', terang ? 'bg-lime text-brand' : 'bg-brand text-lime')}>FK</div>
       <div className="min-w-0 leading-tight">
-        <p className={cx('font-display text-base font-bold', terang ? 'text-on-brand' : 'text-ink')}>SIMPEG Flobamora</p>
+        <p className={cx('truncate font-display text-base font-bold', terang ? 'text-on-brand' : 'text-ink')}>SIMPEG Flobamora</p>
         <p className={cx('truncate text-xs', terang ? 'text-on-brand-2' : 'text-ink-3')}>PT Flobamora Karya Mandiri</p>
       </div>
     </div>
@@ -94,6 +94,18 @@ function Kerangka({ peran, children }) {
   const nama = profil?.pegawai?.nama || (profil?.peran === 'admin' ? 'Administrator' : session?.user?.email);
 
   useEffect(() => setBuka(false), [path]);
+  // Saat menu HP terbuka: kunci gulir halaman & tutup dengan tombol Esc
+  useEffect(() => {
+    if (!buka) return;
+    const lama = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const esc = (e) => e.key === 'Escape' && setBuka(false);
+    window.addEventListener('keydown', esc);
+    return () => {
+      document.body.style.overflow = lama;
+      window.removeEventListener('keydown', esc);
+    };
+  }, [buka]);
   useEffect(() => {
     if (peran !== 'admin') return;
     supabase.from('cuti').select('id', { count: 'exact', head: true }).eq('status', 'Menunggu').then(({ count }) => setCutiTunggu(count || 0));
@@ -103,17 +115,20 @@ function Kerangka({ peran, children }) {
 
   return (
     <div className="min-h-screen bg-canvas">
-      {/* Sidebar hijau tua yang mengambang */}
+      {/* Sidebar hijau tua: mengambang di desktop, laci (drawer) penuh tinggi di HP */}
       <aside
+        aria-label="Navigasi"
         className={cx(
-          'fixed inset-y-0 left-0 z-40 flex w-sidebar p-4 pr-0 transition-transform duration-200 ease-keluar lg:translate-x-0 print:hidden',
-          buka ? 'translate-x-0' : '-translate-x-full'
+          'fixed inset-y-0 left-0 z-50 flex w-[min(300px,86vw)] transition-[transform,visibility] duration-200 ease-keluar lg:visible lg:w-sidebar lg:translate-x-0 lg:p-4 lg:pr-0 print:hidden',
+          buka ? 'visible translate-x-0' : 'invisible -translate-x-full'
         )}
       >
-        <div className={cx('flex min-w-0 flex-1 flex-col rounded-xl bg-brand px-3.5 py-5', buka && 'shadow-angkat')}>
-          <div className="flex items-center justify-between px-2 pb-5">
-            <Logo terang />
-            <TombolIkon label="Tutup menu" className="text-on-brand hover:bg-white/10 hover:text-on-brand lg:hidden" onClick={() => setBuka(false)}>
+        <div className={cx('flex min-w-0 flex-1 flex-col bg-brand px-3.5 pb-[max(16px,env(safe-area-inset-bottom))] pt-4 lg:rounded-xl lg:py-5', buka && 'rounded-r-xl shadow-angkat')}>
+          <div className="flex items-center gap-2 pb-4 pl-2 lg:px-2 lg:pb-5">
+            <div className="min-w-0 flex-1">
+              <Logo terang />
+            </div>
+            <TombolIkon label="Tutup menu" className="shrink-0 text-on-brand hover:bg-white/10 hover:text-on-brand lg:hidden" onClick={() => setBuka(false)}>
               <X className="h-5 w-5" />
             </TombolIkon>
           </div>
@@ -145,7 +160,7 @@ function Kerangka({ peran, children }) {
           </nav>
 
           {peran === 'admin' && (
-            <div className="mt-4 rounded-lg bg-brand-2 p-4">
+            <div className="mt-4 hidden rounded-lg bg-brand-2 p-4 lg:block">
               <p className="font-display text-[15px] font-bold text-on-brand">QR absensi</p>
               <p className="mb-3 mt-1 text-xs text-on-brand-2">Tampilkan di layar kantor setiap pagi.</p>
               <Link href="/admin/qr" className="flex h-10 items-center justify-center rounded-full bg-lime text-[13px] font-bold text-brand transition-[background-color] duration-150 hover:bg-lime/85">
@@ -168,12 +183,17 @@ function Kerangka({ peran, children }) {
           </div>
         </div>
       </aside>
-      {buka && <div className="fixed inset-0 z-30 bg-ink/40 lg:hidden" onClick={() => setBuka(false)} aria-hidden />}
+      {/* Latar gelap menutupi seluruh layar, termasuk menu bawah HP */}
+      <div
+        className={cx('fixed inset-0 z-40 bg-ink/45 transition-opacity duration-200 lg:hidden print:hidden', buka ? 'opacity-100' : 'pointer-events-none opacity-0')}
+        onClick={() => setBuka(false)}
+        aria-hidden
+      />
 
       {/* Konten */}
       <div className="lg:pl-sidebar print:pl-0">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 bg-canvas/90 px-4 backdrop-blur lg:hidden print:hidden">
-          <TombolIkon label="Buka menu" className="bg-surface" onClick={() => setBuka(true)}>
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line/60 bg-canvas/95 px-4 backdrop-blur lg:hidden print:hidden">
+          <TombolIkon label="Buka menu" aria-expanded={buka} className="shrink-0 bg-surface shadow-kartu" onClick={() => setBuka(true)}>
             <Menu className="h-5 w-5" />
           </TombolIkon>
           <Logo />

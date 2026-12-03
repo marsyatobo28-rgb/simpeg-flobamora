@@ -62,7 +62,7 @@ function Slip() {
         <h1 className="mt-5 text-center text-lg font-bold">SLIP GAJI PEGAWAI</h1>
         <p className="text-center text-sm text-ink-2">Periode {NAMA_BULAN[g.bulan - 1]} {g.tahun}</p>
 
-        <dl className="mt-6 grid grid-cols-[140px_1fr] gap-y-1 text-sm">
+        <dl className="mt-6 grid grid-cols-[120px_minmax(0,1fr)] sm:grid-cols-[140px_minmax(0,1fr)] gap-y-1 text-sm">
           <dt className="text-ink-3">Nama</dt><dd className="font-semibold">: {g.pegawai?.nama}</dd>
           <dt className="text-ink-3">NIP</dt><dd>: {g.pegawai?.nip}</dd>
           <dt className="text-ink-3">Jabatan</dt><dd>: {g.pegawai?.jabatan?.nama}</dd>
@@ -70,7 +70,7 @@ function Slip() {
           <dt className="text-ink-3">Status</dt><dd>: {g.pegawai?.status_kepegawaian}</dd>
         </dl>
 
-        <div className="mt-6 grid gap-6 text-sm sm:grid-cols-2 print:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 text-sm sm:grid-cols-2 print:grid-cols-2">
           <div>
             <p className="mb-1 border-b border-line pb-1 font-semibold">Pendapatan</p>
             {baris('Gaji pokok', g.gaji_pokok)}

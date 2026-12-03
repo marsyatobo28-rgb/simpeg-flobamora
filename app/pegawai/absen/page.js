@@ -129,7 +129,7 @@ export default function ScanAbsen() {
             <h2 className="mt-3 font-display text-2xl font-bold">{hasil.judul}</h2>
             <p className="mt-1 text-sm text-ink-3">{hasil.pesan}</p>
             {hasil.status && <Badge className="mt-2.5">{hasil.status}</Badge>}
-            <div className="mt-5 grid gap-2">
+            <div className="mt-5 grid grid-cols-1 gap-2">
               {hasil.sukses ? (
                 <Link href="/pegawai" className="flex h-12 items-center justify-center rounded-full bg-brand font-display font-bold text-on-brand transition-[background-color] duration-150 hover:bg-brand-strong">Kembali ke beranda</Link>
               ) : (

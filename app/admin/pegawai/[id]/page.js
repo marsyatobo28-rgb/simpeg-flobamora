@@ -15,10 +15,10 @@ import {
 } from '@/lib/format';
 
 const TAB = [
-  { id: 'profil', label: 'Profil & Data Diri', ikon: User },
-  { id: 'absensi', label: 'Riwayat Absensi', ikon: CalendarCheck },
-  { id: 'cuti', label: 'Riwayat Cuti', ikon: CalendarDays },
-  { id: 'gaji', label: 'Riwayat Gaji', ikon: Wallet },
+  { id: 'profil', label: 'Profil & Data Diri', pendek: 'Profil', ikon: User },
+  { id: 'absensi', label: 'Riwayat Absensi', pendek: 'Absensi', ikon: CalendarCheck },
+  { id: 'cuti', label: 'Riwayat Cuti', pendek: 'Cuti', ikon: CalendarDays },
+  { id: 'gaji', label: 'Riwayat Gaji', pendek: 'Gaji', ikon: Wallet },
 ];
 
 export default function HalamanDetailPegawai() {
@@ -90,45 +90,54 @@ function DetailPegawai() {
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 print:hidden">
-        <Tombol varian="kedua" onClick={() => router.back()}><ArrowLeft className="h-4 w-4" /> Kembali</Tombol>
+      <div className="mb-4 flex items-center justify-between gap-2 print:hidden">
+        <Tombol varian="kedua" onClick={() => router.back()} aria-label="Kembali"><ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Kembali</span></Tombol>
         <div className="flex gap-2">
-          <Tombol varian="kedua" onClick={() => window.print()}><Printer className="h-4 w-4" /> Cetak</Tombol>
-          <Tombol onClick={() => router.push(`/admin/pegawai?ubah=${p.id}`)}><Pencil className="h-4 w-4" /> Ubah Data</Tombol>
+          <Tombol varian="kedua" onClick={() => window.print()} aria-label="Cetak"><Printer className="h-4 w-4" /> <span className="hidden sm:inline">Cetak</span></Tombol>
+          <Tombol onClick={() => router.push(`/admin/pegawai?ubah=${p.id}`)}><Pencil className="h-4 w-4" /> Ubah<span className="hidden sm:inline"> Data</span></Tombol>
         </div>
       </div>
 
       <KopCetak judul={judulCetak} />
 
       {/* Kartu identitas */}
-      <section className="relative mb-5 overflow-hidden rounded-xl bg-brand px-7 pb-9 pt-7 text-on-brand print:bg-surface print:px-0 print:text-ink">
+      <section className="relative mb-5 overflow-hidden rounded-xl bg-brand px-5 pb-8 pt-6 text-on-brand sm:px-7 sm:pb-9 sm:pt-7 print:bg-surface print:px-0 print:text-ink">
         <Gelombang className="h-16 print:hidden" />
-        <div className="relative flex flex-wrap items-center gap-5">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-lime font-display text-3xl font-extrabold text-brand">
+        <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:gap-x-5">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-lime font-display text-2xl font-extrabold text-brand sm:row-span-2 sm:h-20 sm:w-20 sm:text-3xl">
             {p.nama.split(' ').map((k) => k[0]).filter(Boolean).slice(0, 2).join('')}
           </div>
-          <div className="min-w-0 flex-1">
-            <h1 className="font-display text-3xl font-bold">{p.nama}</h1>
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl font-bold leading-tight sm:text-3xl">{p.nama}</h1>
             <p className="mt-1 text-sm text-on-brand-2 print:text-ink-3">
               {p.jabatan?.nama || '-'} · {p.unit_kerja?.nama || '-'}
             </p>
-            <div className="mt-3 flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full bg-white/[0.12] px-3 py-1 font-mono">{p.nip}</span>
-              <span className="rounded-full bg-white/[0.12] px-3 py-1">Masuk {tanggal(p.tanggal_masuk)}</span>
-              <span className="rounded-full bg-lime px-3 py-1 font-bold text-brand">{p.status_kepegawaian}</span>
-              {!p.aktif && <span className="rounded-full bg-bad-soft px-3 py-1 font-bold text-bad">Nonaktif</span>}
-            </div>
+          </div>
+          <div className="col-span-2 flex flex-wrap gap-2 text-xs sm:col-span-1 sm:col-start-2">
+            <span className="rounded-full bg-white/[0.12] px-3 py-1 font-mono">{p.nip}</span>
+            <span className="rounded-full bg-white/[0.12] px-3 py-1">Masuk {tanggal(p.tanggal_masuk)}</span>
+            <span className="rounded-full bg-lime px-3 py-1 font-bold text-brand">{p.status_kepegawaian}</span>
+            {!p.aktif && <span className="rounded-full bg-bad-soft px-3 py-1 font-bold text-bad">Nonaktif</span>}
           </div>
         </div>
       </section>
 
       {/* Tab */}
       <Segmen
-        className="mb-4 print:hidden"
+        className="mb-4 !flex w-full sm:!inline-flex sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none [&>button]:justify-center [&>button]:px-3 sm:[&>button]:px-4 print:hidden"
         label="Bagian profil pegawai"
         nilai={tab}
         ubah={gantiTab}
-        pilihan={TAB.map(({ id: t, label, ikon: Ikon }) => ({ id: t, label: <><Ikon className="h-4 w-4" aria-hidden /> {label}</> }))}
+        pilihan={TAB.map(({ id: t, label, pendek, ikon: Ikon }) => ({
+          id: t,
+          label: (
+            <>
+              <Ikon className="hidden h-4 w-4 sm:block" aria-hidden />
+              <span className="sm:hidden">{pendek}</span>
+              <span className="hidden sm:inline">{label}</span>
+            </>
+          ),
+        }))}
       />
 
       {tab === 'profil' && <TabProfil p={p} akun={akun} rekap={rekap} cuti={cuti} gaji={gaji} />}
@@ -140,11 +149,18 @@ function DetailPegawai() {
 }
 
 /* ---------------- Profil & data diri ---------------- */
+// Email dipecah setelah "@" supaya di HP turun baris dengan rapi, bukan terpotong di tengah kata
+function Surel({ email }) {
+  if (!email) return '-';
+  const [nama, domain] = email.split('@');
+  return <>{nama}@<wbr />{domain}</>;
+}
+
 function Baris({ label, children }) {
   return (
-    <div className="grid grid-cols-[150px_1fr] gap-3 border-b border-line/70 py-2.5 text-sm last:border-0">
+    <div className="grid grid-cols-[104px_minmax(0,1fr)] gap-3 border-b border-line/70 py-2.5 text-sm last:border-0 sm:grid-cols-[150px_minmax(0,1fr)]">
       <dt className="text-ink-3">{label}</dt>
-      <dd className="font-medium text-ink">{children || '-'}</dd>
+      <dd className="min-w-0 font-medium text-ink [overflow-wrap:anywhere]">{children || '-'}</dd>
     </div>
   );
 }
@@ -156,7 +172,7 @@ function TabProfil({ p, akun, rekap, cuti, gaji }) {
   const gajiTerakhir = gaji?.[0];
 
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <Kartu className="p-5 lg:col-span-2">
         <h2 className="mb-2 font-display text-lg font-bold text-ink">Data Diri</h2>
         <dl>
@@ -166,8 +182,8 @@ function TabProfil({ p, akun, rekap, cuti, gaji }) {
           <Baris label="Tempat, tgl lahir">{`${p.tempat_lahir || '-'}, ${tanggal(p.tanggal_lahir)}`}</Baris>
           <Baris label="Umur">{p.tanggal_lahir ? `${umurTahun(p.tanggal_lahir)} tahun` : '-'}</Baris>
           <Baris label="Alamat"><span className="flex gap-1.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ink-4" />{p.alamat || '-'}</span></Baris>
-          <Baris label="No. HP"><span className="flex items-center gap-1.5"><Phone className="h-4 w-4 text-ink-4" />{p.no_hp || '-'}</span></Baris>
-          <Baris label="Email"><span className="flex items-center gap-1.5"><Mail className="h-4 w-4 text-ink-4" />{p.email}</span></Baris>
+          <Baris label="No. HP"><span className="flex items-center gap-1.5"><Phone className="h-4 w-4 shrink-0 text-ink-4" />{p.no_hp || '-'}</span></Baris>
+          <Baris label="Email"><span className="flex min-w-0 items-start gap-1.5"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-ink-4" /><span className="min-w-0"><Surel email={p.email} /></span></span></Baris>
         </dl>
 
         <h2 className="mb-2 mt-6 font-display text-lg font-bold text-ink">Data Kepegawaian</h2>
@@ -180,7 +196,7 @@ function TabProfil({ p, akun, rekap, cuti, gaji }) {
           <Baris label="Gaji pokok">{rupiah(p.jabatan?.gaji_pokok)}</Baris>
           <Baris label="Tunjangan">{rupiah(p.jabatan?.tunjangan)}</Baris>
           <Baris label="Akun login">
-            <span className="flex items-center gap-1.5"><KeyRound className="h-4 w-4 text-ink-4" />{akun ? `Aktif (${p.email})` : 'Belum dibuat'}</span>
+            <span className="flex min-w-0 items-start gap-1.5"><KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-ink-4" /><span className="min-w-0">{akun ? 'Aktif' : 'Belum dibuat'}{akun && <span className="block text-xs font-normal text-ink-3">masuk dengan <Surel email={p.email} /></span>}</span></span>
           </Baris>
         </dl>
       </Kartu>

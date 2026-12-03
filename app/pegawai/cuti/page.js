@@ -51,7 +51,7 @@ export default function CutiPegawai() {
   return (
     <>
       <JudulHalaman judul="Pengajuan Cuti" sub="Ajukan cuti dan pantau status persetujuannya" />
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Kartu className="p-5 lg:col-span-2">
           <h2 className="mb-4 font-semibold text-ink">Form Pengajuan</h2>
           <form onSubmit={ajukan} className="space-y-4">

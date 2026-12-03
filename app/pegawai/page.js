@@ -42,7 +42,7 @@ export default function BerandaPegawai() {
   const labelScan = !a ? 'Scan absen masuk' : a.jam_masuk && !a.jam_pulang ? 'Scan absen pulang' : a.jam_masuk ? 'Absen hari ini lengkap' : `Hari ini tercatat ${a.status}`;
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-4 lg:grid-cols-2 lg:gap-5">
+    <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
       {/* Identitas */}
       <div className="flex items-center gap-3 lg:col-span-2">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime font-display font-extrabold text-brand">{inisial}</div>
@@ -130,7 +130,7 @@ export default function BerandaPegawai() {
       {/* Profil */}
       <Kartu className="p-5 lg:col-span-2">
         <h2 className="font-display text-[17px] font-bold">Profil saya</h2>
-        <dl className="mt-3 grid gap-2 text-[13px] sm:grid-cols-2">
+        <dl className="mt-3 grid grid-cols-1 gap-2 text-[13px] sm:grid-cols-2">
           {[
             ['NIP', p?.nip],
             ['Email', p?.email],

@@ -162,22 +162,23 @@ function DataPegawai() {
       />
 
       <div className="mb-5 flex flex-wrap items-center gap-2.5">
-        <label className="flex h-12 min-w-[220px] max-w-sm flex-1 items-center gap-2 rounded-full bg-surface px-4 text-ink-3 shadow-kartu">
+        <label className="flex h-12 basis-full items-center gap-2 rounded-full bg-surface sm:min-w-[220px] sm:max-w-sm sm:flex-1 sm:basis-auto px-4 text-ink-3 shadow-kartu">
           <Search className="h-[17px] w-[17px] shrink-0" aria-hidden />
           <input aria-label="Cari pegawai" className="w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-4 sm:text-sm" placeholder="Cari nama, NIP, atau email…" value={cari} onChange={(e) => setCari(e.target.value)} />
         </label>
-        <select aria-label="Saring unit kerja" className="h-12 rounded-full bg-surface px-4 text-sm font-semibold text-ink-2 shadow-kartu outline-none focus-visible:ring-4 focus-visible:ring-lime/50" value={fUnit} onChange={(e) => setFUnit(e.target.value)}>
+        <select aria-label="Saring unit kerja" className="h-12 min-w-0 flex-1 rounded-full bg-surface px-4 sm:flex-none text-sm font-semibold text-ink-2 shadow-kartu outline-none focus-visible:ring-4 focus-visible:ring-lime/50" value={fUnit} onChange={(e) => setFUnit(e.target.value)}>
           <option value="">Semua unit</option>
           {unit.map((u) => <option key={u.id} value={u.id}>{u.nama}</option>)}
         </select>
         <Segmen
+          className="order-last !flex w-full sm:order-none sm:!inline-flex sm:w-auto [&>button]:flex-1 [&>button]:justify-center sm:[&>button]:flex-none"
           label="Saring status"
           nilai={fStatus}
           ubah={setFStatus}
           pilihan={[{ id: '', label: 'Semua' }, { id: 'Tetap', label: 'Tetap' }, { id: 'Kontrak', label: 'Kontrak' }, { id: 'Magang', label: 'Magang' }]}
         />
         <Segmen
-          className="ml-auto"
+          className="shrink-0 sm:ml-auto"
           label="Tampilan daftar"
           nilai={tampilan}
           ubah={setTampilan}
@@ -195,9 +196,9 @@ function DataPegawai() {
       ) : tersaring.length === 0 ? (
         <Kartu><Kosong teks="Pegawai tidak ditemukan." /></Kartu>
       ) : (
-        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
           {tampilan === 'kartu' ? (
-            <div className="grid gap-3.5 sm:grid-cols-2 2xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 2xl:grid-cols-3">
               {tersaring.map((p, i) => (
                 <article
                   key={p.id}
@@ -290,7 +291,7 @@ function DataPegawai() {
       {/* Form tambah / ubah */}
       <Modal buka={!!form} tutup={() => setForm(null)} judul={form?.id ? 'Ubah Data Pegawai' : 'Tambah Pegawai'} lebar="max-w-3xl">
         {form && (
-          <form onSubmit={kirim} className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={kirim} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Isian label="NIP" wajib><input className={kelasInput} required value={form.nip} onChange={ubah('nip')} placeholder="FKM2026001" /></Isian>
             <Isian label="Nama lengkap" wajib><input className={kelasInput} required value={form.nama} onChange={ubah('nama')} /></Isian>
             <Isian label="Jenis kelamin" wajib>

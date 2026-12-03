@@ -100,7 +100,7 @@ export default function AbsensiAdmin() {
           <input type="date" className={kelasInput + ' !w-auto'} value={tgl} onChange={(e) => e.target.value && setTgl(e.target.value)} />
           <Tombol varian="kedua" kecil onClick={() => setTgl(geserTanggal(tgl, 1))} aria-label="Hari berikutnya"><ChevronRight className="h-4 w-4" /></Tombol>
           <Tombol varian="hantu" kecil onClick={() => setTgl(hariIniWITA())}>Hari ini</Tombol>
-          <span className="ml-2 text-sm font-medium text-ink-2">{hariTanggal(tgl)}</span>
+          <span className="basis-full text-sm font-medium text-ink-2 sm:ml-2 sm:basis-auto">{hariTanggal(tgl)}</span>
           {akhirPekan && <span className="text-xs text-warn">(akhir pekan)</span>}
         </div>
         <Segmen
@@ -123,22 +123,30 @@ export default function AbsensiAdmin() {
           <Tabel>
             <thead>
               <tr>
-                <th className={th}>No</th><th className={th}>Pegawai</th><th className={th}>Unit Kerja</th><th className={th}>Jam Masuk</th>
-                <th className={th}>Jam Pulang</th><th className={th}>Status</th><th className={th}>Metode</th><th className={th}>Keterangan</th><th className={th}></th>
+                <th className={th + ' hidden sm:table-cell'}>No</th><th className={th}>Pegawai</th><th className={th + ' hidden sm:table-cell'}>Unit Kerja</th>
+                <th className={th}><span className="sm:hidden">Jam</span><span className="hidden sm:inline">Jam Masuk</span></th>
+                <th className={th + ' hidden sm:table-cell'}>Jam Pulang</th><th className={th}>Status</th><th className={th + ' hidden md:table-cell'}>Metode</th><th className={th + ' hidden md:table-cell'}>Keterangan</th><th className={th}><span className="sr-only">Aksi</span></th>
               </tr>
             </thead>
             <tbody>
               {baris.map((p, i) => (
                 <tr key={p.id} className="hover:bg-surface-2/70">
-                  <td className={td}>{i + 1}</td>
-                  <td className={td}><LinkPegawai id={p.id} nama={p.nama} tab="absensi" /><p className="font-mono text-xs text-ink-3">{p.nip}</p></td>
-                  <td className={td}>{p.unit_kerja?.nama}</td>
-                  <td className={td}>{jam(p.abs?.jam_masuk)}</td>
-                  <td className={td}>{jam(p.abs?.jam_pulang)}</td>
-                  <td className={td}><Badge>{p.status}</Badge></td>
-                  <td className={td + ' text-xs'}>{p.abs?.metode || '-'}</td>
-                  <td className={td + ' text-xs text-ink-3'}>{p.abs?.keterangan || '-'}</td>
+                  <td className={td + ' hidden sm:table-cell'}>{i + 1}</td>
                   <td className={td}>
+                    <LinkPegawai id={p.id} nama={p.nama} tab="absensi" />
+                    <p className="font-mono text-xs text-ink-3">{p.nip}</p>
+                    <p className="text-xs text-ink-3 sm:hidden">{p.unit_kerja?.nama}</p>
+                  </td>
+                  <td className={td + ' hidden sm:table-cell'}>{p.unit_kerja?.nama}</td>
+                  <td className={td + ' whitespace-nowrap'}>
+                    {jam(p.abs?.jam_masuk)}
+                    <span className="block text-xs text-ink-3 sm:hidden">{jam(p.abs?.jam_pulang)}</span>
+                  </td>
+                  <td className={td + ' hidden sm:table-cell'}>{jam(p.abs?.jam_pulang)}</td>
+                  <td className={td}><Badge>{p.status}</Badge></td>
+                  <td className={td + ' hidden text-xs md:table-cell'}>{p.abs?.metode || '-'}</td>
+                  <td className={td + ' hidden text-xs text-ink-3 md:table-cell'}>{p.abs?.keterangan || '-'}</td>
+                  <td className={td + ' px-1 sm:px-4'}>
                     <TombolIkon
                       label="Ubah absensi"
                       onClick={() =>

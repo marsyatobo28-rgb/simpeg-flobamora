@@ -78,7 +78,7 @@ export default function Penggajian() {
       />
       <KopCetak judul={`Daftar Gaji Pegawai Periode ${namaPeriode}`} />
 
-      <Kartu className="mb-5 grid divide-y divide-line sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] sm:divide-x sm:divide-y-0 print:hidden">
+      <Kartu className="mb-5 grid grid-cols-1 divide-y divide-line sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] sm:divide-x sm:divide-y-0 print:hidden">
         <div className="p-5">
           <p className="text-sm font-semibold text-ink-3">Total pengeluaran gaji · {namaPeriode}</p>
           <p className="mt-1 font-display text-3xl font-bold tabular-nums text-ink">{rupiah(total.total)}</p>

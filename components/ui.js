@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { X, Loader2, CheckCircle2, AlertCircle, RotateCw } from 'lucide-react';
+import { X, Loader2, CheckCircle2, AlertCircle, RotateCw, MoveHorizontal } from 'lucide-react';
 
 export function cx(...c) {
   return c.filter(Boolean).join(' ');
@@ -63,7 +63,7 @@ export function TombolIkon({ label, varian = 'hantu', className, children, ...pr
 /* ---------- Kontrol segmen (tab/filter) ---------- */
 export function Segmen({ pilihan, nilai, ubah, label, className }) {
   return (
-    <div role="tablist" aria-label={label} className={cx('inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1 shadow-kartu', className)}>
+    <div role="tablist" aria-label={label} className={cx('inline-flex max-w-full flex-wrap gap-1 rounded-[22px] bg-surface p-1 shadow-kartu sm:flex-nowrap sm:overflow-x-auto sm:rounded-full', className)}>
       {pilihan.map((o) => {
         const ya = o.id === nilai;
         return (
@@ -74,7 +74,7 @@ export function Segmen({ pilihan, nilai, ubah, label, className }) {
             aria-selected={ya}
             onClick={() => ubah(o.id)}
             className={cx(
-              'flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-[background-color,color] duration-150',
+              'flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-[background-color,color] duration-150 sm:px-4 sm:text-sm',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
               ya ? 'bg-brand text-on-brand' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
             )}
@@ -270,14 +270,32 @@ export function Galat({ pesan, ulang }) {
 
 /* ---------- Tabel ---------- */
 export function Tabel({ children, className }) {
+  const ref = useRef(null);
+  const [lebar, setLebar] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const cek = () => setLebar(el.scrollWidth > el.clientWidth + 2);
+    cek();
+    const ro = new ResizeObserver(cek);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <div className={cx('overflow-x-auto', className)}>
-      <table className="w-full text-left text-sm">{children}</table>
-    </div>
+    <>
+      {lebar && (
+        <p className="flex items-center gap-1.5 border-b border-line px-4 py-2 text-xs text-ink-3 print:hidden">
+          <MoveHorizontal className="h-3.5 w-3.5" aria-hidden /> Geser tabel ke samping untuk melihat kolom lainnya
+        </p>
+      )}
+      <div ref={ref} className={cx('overflow-x-auto', className)}>
+        <table className="w-full text-left text-sm">{children}</table>
+      </div>
+    </>
   );
 }
-export const th = 'h-11 whitespace-nowrap border-b border-line bg-surface-2 px-4 text-xs font-semibold text-ink-3';
-export const td = 'border-b border-line px-4 py-3.5 tabular-nums text-ink-2';
+export const th = 'h-11 whitespace-nowrap border-b border-line bg-surface-2 px-3 text-xs font-semibold text-ink-3 sm:px-4';
+export const td = 'border-b border-line px-3 py-3.5 tabular-nums text-ink-2 sm:px-4';
 export const barisTabel = 'transition-[background-color] duration-150 hover:bg-surface-2';
 
 /* ---------- Notifikasi (toast) ---------- */

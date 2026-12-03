@@ -82,37 +82,40 @@ export default function Dashboard() {
   return (
     <div className="space-y-5">
       {/* Kepala halaman */}
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="mr-auto min-w-0">
-          <h1 className="font-display text-3xl font-bold text-ink">{sapaan()}, Admin</h1>
-          <p className="mt-0.5 text-sm text-ink-3">{hariTanggal(data.hariIni)} · ringkasan kepegawaian hari ini</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="min-w-0 sm:mr-auto">
+          <h1 className="font-display text-[28px] font-bold leading-tight text-ink sm:text-3xl">{sapaan()}, Admin</h1>
+          <p className="mt-1 text-sm text-ink-3">{hariTanggal(data.hariIni)}<span className="hidden sm:inline"> · ringkasan kepegawaian hari ini</span></p>
         </div>
-        <form
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            router.push(`/admin/pegawai${cari.trim() ? `?cari=${encodeURIComponent(cari.trim())}` : ''}`);
-          }}
-          className="flex h-12 w-full items-center gap-2 rounded-full bg-surface px-4 text-ink-3 shadow-kartu sm:w-64"
-        >
-          <Search className="h-[17px] w-[17px] shrink-0" aria-hidden />
-          <input aria-label="Cari pegawai" value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari pegawai…" className="w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-4 sm:text-sm" />
-        </form>
-        <Link href="/admin/cuti" aria-label={`Pengajuan cuti menunggu: ${data.cuti.length}`} className="relative flex h-12 w-12 items-center justify-center rounded-full bg-surface text-brand shadow-kartu transition-[background-color] duration-150 hover:bg-surface-2">
-          <Bell className="h-5 w-5" aria-hidden />
-          {data.cuti.length > 0 && <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-amber" />}
-        </Link>
+        {/* Cari + notifikasi selalu satu baris */}
+        <div className="flex items-center gap-2.5">
+          <form
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              router.push(`/admin/pegawai${cari.trim() ? `?cari=${encodeURIComponent(cari.trim())}` : ''}`);
+            }}
+            className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-full bg-surface px-4 text-ink-3 shadow-kartu sm:w-64 sm:flex-none"
+          >
+            <Search className="h-[17px] w-[17px] shrink-0" aria-hidden />
+            <input aria-label="Cari pegawai" value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari pegawai…" className="w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-4 sm:text-sm" />
+          </form>
+          <Link href="/admin/cuti" aria-label={`Pengajuan cuti menunggu: ${data.cuti.length}`} className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface text-brand shadow-kartu transition-[background-color] duration-150 hover:bg-surface-2">
+            <Bell className="h-5 w-5" aria-hidden />
+            {data.cuti.length > 0 && <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-amber" />}
+          </Link>
+        </div>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         {/* Fokus: kehadiran hari ini */}
-        <section className="relative flex min-h-[250px] flex-wrap items-center justify-between gap-6 overflow-hidden rounded-xl bg-brand p-7 text-on-brand xl:col-span-2">
+        <section className="relative flex min-h-[250px] min-w-0 flex-col gap-6 overflow-hidden rounded-xl bg-brand p-6 text-on-brand sm:flex-row sm:items-center sm:justify-between sm:p-7 xl:col-span-2">
           <Gelombang className="h-[90px]" />
-          <div className="relative">
+          <div className="relative min-w-0">
             <span className="inline-block rounded-full bg-lime/15 px-3 py-1.5 text-xs font-bold text-lime">Kehadiran hari ini</span>
-            <p className="mt-3.5 font-display text-display font-extrabold tabular-nums">
+            <p className="mt-3.5 font-display text-[60px] font-extrabold leading-none tabular-nums sm:text-display">
               {hadir}
-              <span className="text-2xl font-semibold text-on-brand-2"> / {data.total} pegawai</span>
+              <span className="text-xl font-semibold text-on-brand-2 sm:text-2xl"> / {data.total} pegawai</span>
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-bold">
               <span className="rounded-full bg-surface px-3 py-1.5 text-brand">{data.tepat} tepat waktu</span>
@@ -120,20 +123,20 @@ export default function Dashboard() {
               <span className="rounded-full bg-white/15 px-3 py-1.5">{data.belum} belum absen</span>
             </div>
           </div>
-          <Link href="/admin/absensi" className="group relative h-[170px] w-[170px] shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime" aria-label={`${persen} persen hadir, lihat absensi`}>
+          <Link href="/admin/absensi" className="group relative h-[150px] w-[150px] shrink-0 self-center rounded-full sm:h-[170px] sm:w-[170px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime" aria-label={`${persen} persen hadir, lihat absensi`}>
             <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden>
               <circle cx="60" cy="60" r="50" fill="none" className="stroke-white/[0.12]" strokeWidth="14" />
               <circle cx="60" cy="60" r="50" fill="none" className="stroke-lime" strokeWidth="14" strokeLinecap="round" strokeDasharray={`${(persen / 100) * keliling} ${keliling}`} />
             </svg>
-            <span className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-display text-[34px] font-extrabold tabular-nums">{persen}%</span>
-              <span className="text-xs text-on-brand-2 group-hover:underline">hadir</span>
+            <span className="absolute inset-0 flex flex-col items-center justify-center gap-1">
+              <span className="font-display text-[32px] font-extrabold leading-none tabular-nums">{persen}%</span>
+              <span className="text-xs leading-none text-on-brand-2 [@media(hover:hover)]:group-hover:underline">hadir</span>
             </span>
           </Link>
         </section>
 
         {/* Cuti menunggu */}
-        <section className="flex flex-col gap-2.5 rounded-xl bg-lime p-6 text-brand">
+        <section className="flex min-w-0 flex-col gap-2.5 rounded-xl bg-lime p-6 text-brand">
           <div className="flex items-center justify-between">
             <span className="text-sm font-bold">Cuti menunggu</span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-lime" aria-hidden>
@@ -142,13 +145,13 @@ export default function Dashboard() {
           </div>
           <p className="font-display text-[56px] font-extrabold leading-none tabular-nums">{data.cuti.length}</p>
           {data.cuti.length > 0 ? (
-            <div className="flex items-center">
+            <div className="flex min-w-0 items-center">
               {data.cuti.slice(0, 3).map((c, i) => (
                 <span key={c.id} className={cx('flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-lime text-xs font-bold text-on-brand', i ? '-ml-2.5' : '', ['bg-brand', 'bg-hijau', 'bg-brand-2'][i])}>
                   {inisial(c.pegawai?.nama || '?')}
                 </span>
               ))}
-              <span className="ml-2.5 truncate text-[13px] font-semibold">{namaDepan.join(', ')}{data.cuti.length > 3 ? ', …' : ''}</span>
+              <span className="ml-2.5 min-w-0 truncate text-[13px] font-semibold">{namaDepan.join(', ')}{data.cuti.length > 3 ? ', …' : ''}</span>
             </div>
           ) : (
             <p className="text-[13px] font-semibold">Semua pengajuan sudah diproses.</p>
@@ -160,13 +163,13 @@ export default function Dashboard() {
       </div>
 
       {/* Metrik kecil */}
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         {[
           { ikon: Users, label: 'Pegawai aktif', nilai: data.total, warna: 'bg-brand-soft text-hijau' },
           { ikon: Wallet, label: `Gaji ${periodeLabel}`, nilai: jutaan(data.totalGaji), warna: 'bg-brand-soft text-hijau' },
           { ikon: Clock, label: `Potongan ${periodeLabel}`, nilai: jutaan(data.totalPotongan), warna: 'bg-warn-soft text-warn' },
         ].map(({ ikon: Ikon, label, nilai, warna }) => (
-          <Kartu key={label} className="flex items-center gap-3.5 px-5 py-5">
+          <Kartu key={label} className="flex min-w-0 items-center gap-3.5 px-5 py-4 sm:py-5">
             <span className={cx('flex h-12 w-12 shrink-0 items-center justify-center rounded-md', warna)}>
               <Ikon className="h-[22px] w-[22px]" aria-hidden />
             </span>
@@ -178,22 +181,26 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         {/* Tren kehadiran */}
-        <Kartu className="flex flex-col pb-6 xl:col-span-2">
-          <JudulKartu judul="Tren kehadiran" aksi={<span className="rounded-full bg-canvas px-3.5 py-2 text-[13px] font-semibold text-ink-2">10 hari kerja terakhir</span>} />
+        <Kartu className="flex min-w-0 flex-col pb-6 xl:col-span-2">
+          <JudulKartu judul="Tren kehadiran" className="px-5 sm:px-6" aksi={<span className="rounded-full bg-canvas px-3.5 py-2 text-[13px] font-semibold text-ink-2">10 hari kerja terakhir</span>} />
           {data.harian.length === 0 ? (
             <p className="px-6 py-12 text-center text-sm text-ink-3">Belum ada data absensi.</p>
           ) : (
-            <div className="mt-4 flex min-h-[230px] flex-1 items-end gap-2 px-6 sm:gap-3">
+            <div className="mt-4 flex min-h-[200px] flex-1 items-end gap-1.5 px-5 sm:min-h-[230px] sm:gap-3 sm:px-6">
               {data.harian.map((h) => {
                 const n = h.hadir + h.terlambat;
                 const ini = h.tanggal === data.hariIni;
                 return (
                   <div key={h.tanggal} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2" title={`${tanggal(h.tanggal)}: ${n} hadir (${h.terlambat} terlambat)`}>
-                    {ini && <span className="whitespace-nowrap rounded-[10px] bg-brand px-2 py-1 text-xs font-bold tabular-nums text-lime">{n} hadir</span>}
+                    {ini && <span className="whitespace-nowrap rounded-[10px] bg-brand px-1.5 py-1 text-xs font-bold tabular-nums text-lime sm:px-2">{n}<span className="hidden sm:inline"> hadir</span></span>}
                     <div className={cx('w-full max-w-[44px] rounded-full', ini ? 'bg-hijau' : 'bg-line')} style={{ height: `${Math.max((n / maksHarian) * 70, 3)}%` }} />
-                    <span className={cx('whitespace-nowrap text-xs tabular-nums', ini ? 'font-bold text-ink' : 'text-ink-3')}>{tanggal(h.tanggal, { day: '2-digit', month: 'short' })}</span>
+                    <span className={cx('whitespace-nowrap text-center text-xs leading-tight tabular-nums', ini ? 'font-bold text-ink' : 'text-ink-3')}>
+                      {/* HP: tanggal di atas, bulan di bawah supaya tidak terpotong */}
+                      <span className="block sm:inline">{tanggal(h.tanggal, { day: '2-digit' })}</span>
+                      <span className="block text-2xs sm:inline sm:text-xs"> {tanggal(h.tanggal, { month: 'short' })}</span>
+                    </span>
                   </div>
                 );
               })}
@@ -202,13 +209,13 @@ export default function Dashboard() {
         </Kartu>
 
         {/* Unit kerja */}
-        <Kartu className="pb-6">
-          <JudulKartu judul="Unit kerja" />
-          <ul className="mt-3 space-y-2 px-6">
+        <Kartu className="min-w-0 pb-6">
+          <JudulKartu judul="Unit kerja" className="px-5 sm:px-6" />
+          <ul className="mt-3 space-y-2 px-5 sm:px-6">
             {data.unit.map((u) => (
               <li key={u.nama} className="flex items-center justify-between rounded-md bg-surface-2 px-3.5 py-2.5 text-sm">
-                <span className="text-ink-2">{u.nama}</span>
-                <span className="rounded-full bg-surface px-2.5 py-0.5 font-display font-bold tabular-nums text-ink">{u.jumlah}</span>
+                <span className="min-w-0 truncate text-ink-2">{u.nama}</span>
+                <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 font-display font-bold tabular-nums text-ink">{u.jumlah}</span>
               </li>
             ))}
           </ul>
