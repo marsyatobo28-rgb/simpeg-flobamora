@@ -10,9 +10,9 @@ import { rupiah, NAMA_BULAN, periodeSekarang, unduhCSV, tanggalPendek } from '@/
 import LinkPegawai from '@/components/LinkPegawai';
 
 const JENIS = [
-  { id: 'absensi', label: 'Rekap Kehadiran' },
-  { id: 'gaji', label: 'Rekap Gaji per Unit' },
-  { id: 'pegawai', label: 'Daftar Pegawai' },
+  { id: 'absensi', label: 'Rekap Kehadiran', pendek: 'Kehadiran' },
+  { id: 'gaji', label: 'Rekap Gaji per Unit', pendek: 'Gaji per Unit' },
+  { id: 'pegawai', label: 'Daftar Pegawai', pendek: 'Pegawai' },
 ];
 
 export default function Laporan() {
@@ -96,7 +96,7 @@ export default function Laporan() {
         }
       />
 
-      <Segmen className="mb-4 print:hidden" label="Jenis laporan" nilai={jenis} ubah={setJenis} pilihan={JENIS} />
+      <Segmen kolomHp={3} className="mb-4 print:hidden" label="Jenis laporan" nilai={jenis} ubah={setJenis} pilihan={JENIS} />
 
       <KopCetak judul={judulCetak} />
 

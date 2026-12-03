@@ -61,9 +61,21 @@ export function TombolIkon({ label, varian = 'hantu', className, children, ...pr
 }
 
 /* ---------- Kontrol segmen (tab/filter) ---------- */
-export function Segmen({ pilihan, nilai, ubah, label, className }) {
+// kolomHp: di HP tampil sebagai petak rata (grid) dengan jumlah kolom ini; di layar lebar tetap deretan pil
+const KOLOM_HP = { 2: 'grid grid-cols-2', 3: 'grid grid-cols-3', 4: 'grid grid-cols-4' };
+
+export function Segmen({ pilihan, nilai, ubah, label, className, kolomHp }) {
+  const petak = !!KOLOM_HP[kolomHp];
   return (
-    <div role="tablist" aria-label={label} className={cx('inline-flex max-w-full flex-wrap gap-1 rounded-[22px] bg-surface p-1 shadow-kartu sm:flex-nowrap sm:overflow-x-auto sm:rounded-full', className)}>
+    <div
+      role="tablist"
+      aria-label={label}
+      className={cx(
+        'max-w-full gap-1 bg-surface p-1 shadow-kartu sm:inline-flex sm:flex-nowrap sm:overflow-x-auto sm:rounded-full',
+        petak ? cx(KOLOM_HP[kolomHp], 'rounded-[20px]') : 'inline-flex flex-wrap rounded-[22px]',
+        className
+      )}
+    >
       {pilihan.map((o) => {
         const ya = o.id === nilai;
         return (
@@ -74,13 +86,27 @@ export function Segmen({ pilihan, nilai, ubah, label, className }) {
             aria-selected={ya}
             onClick={() => ubah(o.id)}
             className={cx(
-              'flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-[background-color,color] duration-150 sm:px-4 sm:text-sm',
+              'flex shrink-0 items-center whitespace-nowrap font-semibold transition-[background-color,color] duration-150',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+              petak
+                ? 'min-h-[48px] min-w-0 flex-col justify-center gap-0.5 rounded-[16px] px-1 py-1.5 text-xs sm:h-9 sm:min-h-0 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-4 sm:py-0 sm:text-sm'
+                : 'h-9 gap-1.5 rounded-full px-3 text-[13px] sm:px-4 sm:text-sm',
               ya ? 'bg-brand text-on-brand' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
             )}
           >
-            {o.label}
-            {o.jumlah !== undefined && <span className={cx('text-xs tabular-nums', ya ? 'text-lime' : 'text-ink-4')}>{o.jumlah}</span>}
+            {o.pendek ? (
+              <>
+                <span className="max-w-full truncate sm:hidden">{o.pendek}</span>
+                <span className="hidden sm:inline">{o.label}</span>
+              </>
+            ) : (
+              <span className={petak ? 'max-w-full whitespace-normal text-center leading-tight sm:whitespace-nowrap' : 'contents'}>{o.label}</span>
+            )}
+            {o.jumlah !== undefined && (
+              <span className={cx('tabular-nums', petak ? 'text-sm font-bold sm:text-xs sm:font-semibold' : 'text-xs', ya ? 'text-lime' : petak ? 'text-ink sm:text-ink-4' : 'text-ink-4')}>
+                {o.jumlah}
+              </span>
+            )}
           </button>
         );
       })}

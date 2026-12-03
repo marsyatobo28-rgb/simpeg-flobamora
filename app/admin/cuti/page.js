@@ -50,7 +50,7 @@ export default function CutiAdmin() {
     <>
       <JudulHalaman judul="Pengajuan Cuti" sub="Setujui atau tolak pengajuan cuti pegawai. Cuti yang disetujui otomatis tercatat di absensi." />
 
-      <Segmen className="mb-4" label="Status pengajuan" nilai={tab} ubah={setTab} pilihan={TAB.map((t) => ({ id: t, label: t, jumlah: jumlah[t] || 0 }))} />
+      <Segmen kolomHp={4} className="mb-4" label="Status pengajuan" nilai={tab} ubah={setTab} pilihan={TAB.map((t) => ({ id: t, label: t, jumlah: jumlah[t] || 0 }))} />
 
       <Kartu>
         {!data ? <Memuat /> : data.length === 0 ? <Kosong teks="Tidak ada pengajuan cuti." /> : (

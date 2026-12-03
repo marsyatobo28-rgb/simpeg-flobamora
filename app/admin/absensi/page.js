@@ -95,15 +95,24 @@ export default function AbsensiAdmin() {
       />
 
       <Kartu className="mb-4 p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <Tombol varian="kedua" kecil onClick={() => setTgl(geserTanggal(tgl, -1))} aria-label="Hari sebelumnya"><ChevronLeft className="h-4 w-4" /></Tombol>
-          <input type="date" className={kelasInput + ' !w-auto'} value={tgl} onChange={(e) => e.target.value && setTgl(e.target.value)} />
-          <Tombol varian="kedua" kecil onClick={() => setTgl(geserTanggal(tgl, 1))} aria-label="Hari berikutnya"><ChevronRight className="h-4 w-4" /></Tombol>
-          <Tombol varian="hantu" kecil onClick={() => setTgl(hariIniWITA())}>Hari ini</Tombol>
-          <span className="basis-full text-sm font-medium text-ink-2 sm:ml-2 sm:basis-auto">{hariTanggal(tgl)}</span>
-          {akhirPekan && <span className="text-xs text-warn">(akhir pekan)</span>}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          {/* Baris 1: geser tanggal */}
+          <div className="flex items-center gap-2">
+            <Tombol varian="kedua" kecil onClick={() => setTgl(geserTanggal(tgl, -1))} aria-label="Hari sebelumnya"><ChevronLeft className="h-4 w-4" /></Tombol>
+            <input type="date" aria-label="Tanggal" className={kelasInput + ' min-w-0 flex-1 sm:!w-auto sm:flex-none'} value={tgl} onChange={(e) => e.target.value && setTgl(e.target.value)} />
+            <Tombol varian="kedua" kecil onClick={() => setTgl(geserTanggal(tgl, 1))} aria-label="Hari berikutnya"><ChevronRight className="h-4 w-4" /></Tombol>
+          </div>
+          {/* Baris 2: nama hari + tombol hari ini */}
+          <div className="flex items-center justify-between gap-2 sm:contents">
+            <p className="text-sm font-medium text-ink-2 sm:order-last sm:ml-1">
+              {hariTanggal(tgl)}
+              {akhirPekan && <span className="ml-1 text-xs text-warn">(akhir pekan)</span>}
+            </p>
+            <Tombol varian="kedua" kecil onClick={() => setTgl(hariIniWITA())} disabled={tgl === hariIniWITA()}>Hari ini</Tombol>
+          </div>
         </div>
         <Segmen
+          kolomHp={4}
           className="mt-4"
           label="Saring status"
           nilai={fStatus}
