@@ -8,6 +8,7 @@ import { Penjaga } from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
 import { Tombol, Memuat } from '@/components/ui';
 import { rupiah, NAMA_BULAN, PERUSAHAAN, tanggal, hariIniWITA } from '@/lib/format';
+import LogoTanda from '@/components/LogoTanda';
 
 export default function HalamanSlip() {
   return (
@@ -53,7 +54,7 @@ function Slip() {
 
       <div className="mx-auto max-w-2xl bg-surface p-8 shadow-kartu print:shadow-none">
         <div className="flex items-center gap-4 border-b-4 border-double border-ink pb-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-sm bg-brand text-xl font-black text-on-brand">FK</div>
+          <LogoTanda className="h-14 w-14 shrink-0" judul="Logo SIMPEG Flobamora" />
           <div>
             <p className="text-lg font-bold uppercase">{PERUSAHAAN.nama}</p>
             <p className="text-xs text-ink-2">{PERUSAHAAN.alamat}</p>

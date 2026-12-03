@@ -61,21 +61,50 @@ export function TombolIkon({ label, varian = 'hantu', className, children, ...pr
 }
 
 /* ---------- Kontrol segmen (tab/filter) ---------- */
-// kolomHp: di HP tampil sebagai petak rata (grid) dengan jumlah kolom ini; di layar lebar tetap deretan pil
-const KOLOM_HP = { 2: 'grid grid-cols-2', 3: 'grid grid-cols-3', 4: 'grid grid-cols-4' };
+/* Segmen (tab pil). Di HP, bila pilihannya tidak muat, deretan bisa DIGESER ke samping:
+   scrollbar disembunyikan, ada bayangan pudar di tepi sebagai petunjuk masih ada pilihan lain,
+   dan tab yang aktif otomatis digeser agar terlihat. */
+export function Segmen({ pilihan, nilai, ubah, label, className }) {
+  const ref = useRef(null);
+  const [tepi, setTepi] = useState({ kiri: false, kanan: false });
 
-export function Segmen({ pilihan, nilai, ubah, label, className, kolomHp }) {
-  const petak = !!KOLOM_HP[kolomHp];
+  const cek = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    setTepi({ kiri: el.scrollLeft > 4, kanan: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    cek();
+    const ro = new ResizeObserver(cek);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [cek]);
+
+  // geser tab aktif ke tengah area yang terlihat (hanya secara horizontal, halaman tidak ikut bergulir)
+  useEffect(() => {
+    const el = ref.current;
+    const aktif = el?.querySelector('[aria-selected="true"]');
+    if (!el || !aktif || el.scrollWidth <= el.clientWidth) return;
+    const target = aktif.offsetLeft - (el.clientWidth - aktif.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  }, [nilai]);
+
   return (
     <div
+      ref={ref}
       role="tablist"
       aria-label={label}
+      onScroll={cek}
       className={cx(
-        'max-w-full gap-1 bg-surface p-1 shadow-kartu sm:inline-flex sm:flex-nowrap sm:overflow-x-auto sm:rounded-full',
-        petak ? cx(KOLOM_HP[kolomHp], 'rounded-[20px]') : 'inline-flex flex-wrap rounded-[22px]',
+        'inline-flex max-w-full snap-x gap-1 overflow-x-auto overscroll-x-contain rounded-full bg-surface p-1 shadow-kartu',
+        '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className
       )}
     >
+      {tepi.kiri && <span aria-hidden className="pointer-events-none sticky left-0 z-10 -mr-8 w-8 shrink-0 rounded-l-full bg-gradient-to-r from-surface to-surface/0" />}
       {pilihan.map((o) => {
         const ya = o.id === nilai;
         return (
@@ -86,30 +115,24 @@ export function Segmen({ pilihan, nilai, ubah, label, className, kolomHp }) {
             aria-selected={ya}
             onClick={() => ubah(o.id)}
             className={cx(
-              'flex shrink-0 items-center whitespace-nowrap font-semibold transition-[background-color,color] duration-150',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
-              petak
-                ? 'min-h-[48px] min-w-0 flex-col justify-center gap-0.5 rounded-[16px] px-1 py-1.5 text-xs sm:h-9 sm:min-h-0 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-4 sm:py-0 sm:text-sm'
-                : 'h-9 gap-1.5 rounded-full px-3 text-[13px] sm:px-4 sm:text-sm',
+              'flex h-9 shrink-0 snap-start scroll-ml-1 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] font-semibold transition-[background-color,color] duration-150 sm:px-4 sm:text-sm',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
               ya ? 'bg-brand text-on-brand' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
             )}
           >
             {o.pendek ? (
               <>
-                <span className="max-w-full truncate sm:hidden">{o.pendek}</span>
+                <span className="sm:hidden">{o.pendek}</span>
                 <span className="hidden sm:inline">{o.label}</span>
               </>
             ) : (
-              <span className={petak ? 'max-w-full whitespace-normal text-center leading-tight sm:whitespace-nowrap' : 'contents'}>{o.label}</span>
+              o.label
             )}
-            {o.jumlah !== undefined && (
-              <span className={cx('tabular-nums', petak ? 'text-sm font-bold sm:text-xs sm:font-semibold' : 'text-xs', ya ? 'text-lime' : petak ? 'text-ink sm:text-ink-4' : 'text-ink-4')}>
-                {o.jumlah}
-              </span>
-            )}
+            {o.jumlah !== undefined && <span className={cx('text-xs tabular-nums', ya ? 'text-lime' : 'text-ink-4')}>{o.jumlah}</span>}
           </button>
         );
       })}
+      {tepi.kanan && <span aria-hidden className="pointer-events-none sticky right-0 z-10 -ml-8 w-8 shrink-0 rounded-r-full bg-gradient-to-l from-surface to-surface/0" />}
     </div>
   );
 }

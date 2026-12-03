@@ -112,7 +112,6 @@ export default function AbsensiAdmin() {
           </div>
         </div>
         <Segmen
-          kolomHp={4}
           className="mt-4"
           label="Saring status"
           nilai={fStatus}

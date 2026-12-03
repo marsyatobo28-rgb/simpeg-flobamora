@@ -10,6 +10,7 @@ import {
 import { useAuth, berandaPeran } from '@/components/AuthProvider';
 import { supabase } from '@/lib/supabase';
 import { Memuat, Tombol, TombolIkon, Label, cx } from '@/components/ui';
+import LogoTanda from '@/components/LogoTanda';
 
 const MENU = {
   admin: [
@@ -35,7 +36,7 @@ const MENU = {
 export function Logo({ terang }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      <div className={cx('flex h-10 w-10 shrink-0 items-center justify-center rounded-md font-display text-base font-extrabold', terang ? 'bg-lime text-brand' : 'bg-brand text-lime')}>FK</div>
+      <LogoTanda varian={terang ? 'terang' : 'gelap'} className="h-10 w-10 shrink-0" />
       <div className="min-w-0 leading-tight">
         <p className={cx('truncate font-display text-base font-bold', terang ? 'text-on-brand' : 'text-ink')}>SIMPEG Flobamora</p>
         <p className={cx('truncate text-xs', terang ? 'text-on-brand-2' : 'text-ink-3')}>PT Flobamora Karya Mandiri</p>
